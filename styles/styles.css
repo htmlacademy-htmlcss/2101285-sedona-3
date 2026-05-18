@@ -51,6 +51,7 @@ body {
 }
 
 .button {
+  display: inline-block;
   padding: 8px 50px;
   font-family: inherit;
   font-size: 16px;
@@ -71,6 +72,10 @@ body {
   line-height: 24px;
   font-weight: 700;
   color: #000000;
+}
+
+.header-logo-image {
+  position: absolute;
 }
 
 .navigation {
@@ -96,6 +101,21 @@ body {
   text-decoration: none;
 }
 
+.navigation-item {
+  position: relative;
+}
+
+.navigation-link-current::after {
+  content: "";
+  position: absolute;
+  top: 63px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 75%;
+  height: 2px;
+  background-color: #756257;
+}
+
 .user-menu {
   width: 315px;
   display: flex;
@@ -105,7 +125,19 @@ body {
 }
 
 .user-menu .navigation-link {
-  padding: 22px 12px;
+  position: relative;
+  display: block;
+  min-width: 44px;
+  box-sizing: border-box;
+}
+
+.navigation-icon {
+  position: absolute;
+  top: 0px;
+  right: 0px;
+  bottom: 0px;
+  left: 0px;
+  margin: auto;
 }
 
 .favourite-wrapper {
@@ -116,16 +148,16 @@ body {
 
 .hotel-number {
   position: absolute;
-  top: 12px;
+  top: 0px;
   right: 3px;
-  width: 20px;
+  min-width: 20px;
   height: 20px;
   font-size: 10px;
   line-height: 20px;
   font-weight: 400;
   text-align: center;
   background-color: #7db54f;
-  border-radius: 10px;
+  border-radius: 100vw;
 }
 
 .want-here-button {
@@ -208,13 +240,25 @@ body {
 }
 
 .advantages-item-title {
-  margin: 0 auto 62px;
+  margin: 0 auto;
   width: 175px;
   font-size: 24px;
   line-height: 28px;
   font-weight: 700;
   color: #000000;
   text-transform: uppercase;
+}
+
+.advantages-item-title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  border-top: 2px solid rgba(0, 0, 0, 0.3);
+  margin: 30px auto;
+}
+
+.advantage-wrapper .advantages-item-title::after {
+  border-color: rgba(255, 255, 255, 0.3);
 }
 
 .advantages-description {
@@ -256,7 +300,36 @@ body {
   width: 400px;
   min-height: 385px;
   box-sizing: border-box;
-  padding-top: 183px;
+}
+
+.services-item:nth-child(1)::before {
+  content: "";
+  display: inline-block;
+  width: 75px;
+  height: 72px;
+  background-image: url("../images/icons/house.svg");
+  background-size: cover;
+  margin: 81px auto 30px;
+}
+
+.services-item:nth-child(2)::before {
+  content: "";
+  display: inline-block;
+  width: 74px;
+  height: 70px;
+  background-image: url("../images/icons/food.svg");
+  background-size: cover;
+  margin: 82px auto 31px;
+}
+
+.services-item:nth-child(3)::before {
+  content: "";
+  display: inline-block;
+  width: 64px;
+  height: 76px;
+  background-image: url("../images/icons/souvenirs.svg");
+  background-size: cover;
+  margin: 79px auto 28px;
 }
 
 .services-item:nth-child(odd) {
@@ -304,6 +377,7 @@ body {
   width: 376px;
   font-size: 20px;
   line-height: 36px;
+  cursor: pointer;
 }
 
 .subscription {
@@ -359,6 +433,7 @@ body {
   line-height: 36px;
   background-color: #82b3d3;
   border-radius: 0 4px 4px 0;
+  cursor: pointer;
 }
 
 .main-header-title {
@@ -379,6 +454,25 @@ body {
 .breadcrumbs-link {
   font-size: 16px;
   line-height: 21px;
+  text-decoration: none;
+}
+
+.breadcrumbs-link:hover {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.breadcrumbs-link:active {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.breadcrumbs-item:not(:last-child)::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 10px;
+  margin-inline: 11px;
+  background-image: url("../images/icons/breadcrumbs-arrow.svg");
+  background-size: cover;
 }
 
 .search-wrapper {
@@ -441,11 +535,13 @@ body {
 .apply-button {
   margin: 0 0 32px;
   background-color: #82b3d3;
+  cursor: pointer;
 }
 
 .reset-button {
   padding-inline: 58px;
   background-color: transparent;
+  cursor: pointer;
 }
 
 .search-results {
@@ -499,7 +595,30 @@ body {
   box-sizing: border-box;
   border: 2px solid #e5e5e5;
   border-radius: 4px;
+  cursor: pointer;
 }
+
+.view-item:nth-child(1) {
+  background-image: url("../images/icons/view-tile.svg");
+  background-position: center center;
+  background-size: 16px 14px;
+  background-repeat: no-repeat;
+}
+
+.view-item:nth-child(2) {
+  background-image: url("../images/icons/view-card.svg");
+  background-position: center center;
+  background-size: 16px 14px;
+  background-repeat: no-repeat;
+}
+
+.view-item:nth-child(3) {
+  background-image: url("../images/icons/view-list.svg");
+  background-position: center center;
+  background-size: 16px 14px;
+  background-repeat: no-repeat;
+}
+
 
 .view-item:not(:last-child) {
   margin-right: 8px;
@@ -528,24 +647,22 @@ body {
   border-radius: 5px;
 }
 
-.housing-card-image {
+.housing-card-link {
   grid-column: 1 / -1;
+  text-decoration: none;
+}
+
+.housing-card-image {
   margin: 0 0 16px;
   object-fit: contain;
 }
 
 .housing-card-title {
-  grid-column: 1 / -1;
-  min-width: 300px;
   margin: 0 0 16px;
   font-size: 24px;
   line-height: 28px;
   font-weight: 700;
   color: #000000;
-}
-
-.housing-card-link {
-  text-decoration: none;
 }
 
 .housing-card-type {
@@ -571,6 +688,7 @@ body {
   margin-bottom: 16px;
   padding-inline: 20px;
   background-color: #81b3d3;
+  cursor: pointer;
 }
 
 .favourite {
@@ -578,6 +696,7 @@ body {
   margin-bottom: 16px;
   padding-inline: 18px;
   background-color: #7db54f;
+  cursor: pointer;
 }
 
 .rating-stars {
@@ -604,8 +723,9 @@ body {
 
 .pagination-link {
   margin: 0 8px 0 0;
-  width: 60px;
+  min-width: 60px;
   height: 60px;
+  padding-inline: 10px;
   box-sizing: border-box;
   display: block;
   color: #ffffff;
@@ -614,6 +734,21 @@ body {
   text-align: center;
   line-height: 60px;
   border-radius: 4px;
+}
+
+.pagination-link:hover {
+  background-color: #68a2ca;
+  box-shadow: inset 0 0 0 1px #82b3d3;
+}
+
+.pagination-link:focus {
+  background-color: #68a2ca;
+  box-shadow: inset 0 0 0 1px #82b3d3;
+}
+
+.pagination-link:active {
+  background-color: #82b3d3;
+  color: rgba(255, 255, 255, 0.3);
 }
 
 .pagination-current {
@@ -630,6 +765,8 @@ body {
   text-align: center;
   line-height: 60px;
 }
+
+
 
 .page-footer {
   padding-inline: 70px;
@@ -665,6 +802,19 @@ body {
   color: #000000;
   text-decoration: none;
   font-style: normal;
+}
+
+.contacts-phone:hover {
+  color: #756157;
+}
+
+.contacts-phone:focus {
+  color: #756157;
+}
+
+.contacts-phone:active {
+  color: #756157;
+  opacity: 30%;
 }
 
 .developer-link {
