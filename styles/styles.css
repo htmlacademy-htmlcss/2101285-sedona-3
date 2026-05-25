@@ -1524,6 +1524,8 @@ body {
   width: 19px;
   height: 9px;
   position:absolute;
+  top:-8px;
+  left: 118px;
 }
 
 .tooltip-toggle:hover + .tooltip-text,
