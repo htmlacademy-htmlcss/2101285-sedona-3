@@ -35,8 +35,8 @@ body {
   min-height: 100%;
   display: flex;
   flex-direction: column;
-  background-color: #ffffff;
-  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.3);
+  background-color: #fff;
+  box-shadow: 0px 0px 15px 0 rgba(0, 0, 0, 0.2);
 }
 
 .visually-hidden {
@@ -64,6 +64,10 @@ body {
   border: none;
 }
 
+.button:disabled {
+  background-color: #e5e5e5;
+}
+
 .page-header {
   padding: 0 70px;
   display: flex;
@@ -82,7 +86,7 @@ body {
   opacity: 80%;
 }
 
-.header-logo-image:focus {
+.header-logo:focus-visible .header-logo-image {
   opacity: 80%;
 }
 
@@ -158,7 +162,7 @@ body {
   fill: rgba(0, 0, 0, 0.6);
 }
 
-.navigation-icon:focus {
+.navigation-link:focus-visible .navigation-icon {
   fill: rgba(0, 0, 0, 0.6);
 }
 
@@ -200,12 +204,7 @@ body {
 }
 
 .want-here-button:focus {
-  outline: none;
   background-color: #615048;
-}
-
-.want-here-button:disabled {
-  background-color: #e5e5e5;
 }
 
 .main-index {
@@ -433,12 +432,7 @@ body {
 }
 
 .search-button:focus {
-  outline: none;
   background-color: #615048;
-}
-
-.search-button:disabled {
-  background-color: #e5e5e5;
 }
 
 .subscription {
@@ -499,6 +493,10 @@ body {
   background-color: #e5e5e5;
 }
 
+.email-field:disabled {
+  border-color: rgba(0, 0, 0, 0.3);
+}
+
 .email-catalog {
   background-color: #f1f1f1;
 }
@@ -520,12 +518,7 @@ body {
 }
 
 .subscription-button:focus {
-  outline: none;
   background-color: #68a2ca;
-}
-
-.subscription-button:disabled {
-  background-color: #e5e5e5;
 }
 
 .main-header-title {
@@ -643,6 +636,10 @@ body {
   background-repeat: no-repeat;
 }
 
+.checkbox-control:disabled {
+  background-color: #e5e5e5;
+}
+
 .radio-control {
   position: relative;
   appearance: none;
@@ -669,6 +666,10 @@ body {
   outline: 3px solid #82b3d3;
 }
 
+.radiocontrol:disabled {
+  background-color: #e5e5e5;
+}
+
 .control-name {
   display: flex;
   align-items: center;
@@ -692,7 +693,7 @@ body {
 
 .price {
   padding: 0;
-  width: 290px;
+  width: 287px;
   border: 0;
   font-family: inherit;
   line-height: 24px;
@@ -702,6 +703,7 @@ body {
   display: flex;
   gap: 2px;
   position: relative;
+  margin-bottom: 44px;
 }
 
 .price-from {
@@ -712,12 +714,21 @@ body {
 }
 
 .price-range {
-  padding: 0;
+  padding-left: 20px;
   border: 0;
   width: 143px;
   height: 48px;
   box-sizing: border-box;
   background-color: #f2f2f2;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+.price-range::-webkit-inner-spin-button,
+.price-range::-webkit-outer-spin-button {
+  appearance: none;
 }
 
 .price-range:hover {
@@ -732,6 +743,11 @@ body {
 .price-range:active {
   background-color: #e5e5e5;
   outline: 2px solid #83b3d3;
+}
+
+.price-range {
+  color: rgba(0, 0, 0, 0.3);
+  background-color: #e5e5e5;
 }
 
 .range-min {
@@ -749,6 +765,41 @@ body {
   color: rgba(0, 0, 0, 0.3);
   top: 12px;
   right: 20px;
+}
+
+.range-scale {
+  position: relative;
+  height: 4px;
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.range-bar {
+  position: absolute;
+  height: 4px;
+  background-color: #fff;
+}
+
+.range-bar:disabled {
+  background-color: #e5e5e5;
+}
+
+.range-toggle {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: #fff;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+}
+
+.toggle-min {
+  top: -8px;
+}
+
+.toggle-max {
+  top: -8px;
+  right: 0px;
 }
 
 .button-wrapper {
@@ -774,12 +825,7 @@ body {
 }
 
 .apply-button:focus {
-  outline: none;
   background-color: #68a2ca;
-}
-
-.apply-button:disabled {
-  background-color: #e5e5e5;
 }
 
 .reset-button {
@@ -918,6 +964,10 @@ body {
   border-color: #000000;
 }
 
+.view-link:disabled {
+  border-color: rgba(0, 0, 0, 0.3);
+}
+
 .housing-card-list {
   margin: 0 0 40px;
   padding: 0;
@@ -994,12 +1044,7 @@ body {
 }
 
 .details-button:focus {
-  outline: none;
   background-color: #615048;
-}
-
-.details-button:disabled {
-  background-color: #e5e5e5;
 }
 
 .add-to-favourite {
@@ -1019,12 +1064,7 @@ body {
 }
 
 .add-to-favourite:focus {
-  outline: none;
   background-color: #68a2ca;
-}
-
-.add-to-favourite:disabled {
-  background-color: #e5e5e5;
 }
 
 .favourite {
@@ -1044,12 +1084,7 @@ body {
 }
 
 .favourite:focus {
-  outline: none;
   background-color: #6c9e42;
-}
-
-.favourite:disabled {
-  background-color: #e5e5e5;
 }
 
 .rating-stars {
@@ -1102,6 +1137,7 @@ body {
   background-color: #82b3d3;
   text-decoration: none;
   text-align: center;
+  font-weight: 700;
   line-height: 60px;
   border-radius: 4px;
 }
@@ -1171,7 +1207,7 @@ body {
   opacity: 30%;
 }
 
-.socials-icon:focus {
+.socials-link:focus-visible .socials-icon {
   fill: #68a2ca;
 }
 
@@ -1214,13 +1250,295 @@ body {
   fill: #756157;
 }
 
-.developer-logo:focus-visible {
+.developer-link:focus-visible .developer-logo {
   fill: #756157;
 }
 
 .developer-logo:active {
   fill: #756157;
   opacity: 30%;
+}
+
+.modal-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(242, 242, 242, 0.8);
+}
+
+.modal {
+  position: relative;
+  width: 717px;
+  margin: auto;
+  padding: 64px 70px;
+  box-sizing: border-box;
+  border-radius: 30px;
+  background-color: #fff;
+  box-shadow: 0 25px 50px 0 rgba(0, 0, 0, 0.15);
+}
+
+.modal-close-button {
+  position: absolute;
+  padding: 0;
+  top: 64px;
+  right: 52px;
+  width: 52px;
+  height: 52px;
+  background-image: url("../images/icons/close.svg");
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-color: #f2f2f2;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+}
+
+.modal-title {
+  margin: 0 0 64px;
+  font-size: 30px;
+  line-height: 36px;
+  text-transform: uppercase;
+}
+
+.search-form-modal {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 137px 198px 131px 111px;
+}
+
+.date-title {
+  grid-column: 1 / 2;
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+.date-field {
+  position: relative;
+  grid-column: 2 / 5;
+  width: 440px;
+  height: 48px;
+  margin-bottom: 4px;
+  background-color: #f2f2f2;
+  border-radius: 4px;
+  border: none;
+  background-image: url("../images/icons/calendar.svg");
+  background-repeat: no-repeat;
+  background-position: right 22px center;
+  font-family: inherit;
+}
+
+.date-field-arrival::before {
+  content: "27 апреля 2020";
+  position: absolute;
+  top: 12px;
+  left: 20px;
+  font-family: inherit;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+.date-field-departure::before {
+  content: "1 сентября 2023";
+  position: absolute;
+  top: 12px;
+  left: 20px;
+  font-family: inherit;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+.date-field::-webkit-datetime-edit-fields-wrapper {
+  color: transparent;
+}
+
+.date-field::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+.date-comment {
+  grid-column: 2 / 5;
+  padding-left: 20px;
+  margin: 0 0 23px;
+}
+
+.date-error {
+  color: #ff5757;
+}
+
+.adult-guests-title {
+  grid-column: 1 / 2;
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+.adults-number-wrapper {
+  grid-column: 2 / 3;
+  display: flex;
+}
+
+.children-guests-title {
+  grid-column: 3 / 4;
+  position: relative;
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+/*
+.children-guests-title::after {
+  content: "";
+  width: 26px;
+  height: 26px;
+  position: absolute;
+  left: 60px;
+  background-image: url("../images/icons/info.svg");
+  background-repeat: no-repeat;
+  background-position: center center;
+}
+
+.children-guests-title::after {
+  visibility: hidden;
+  content: "Укажите количество детей, которые будут с вами, возраст которых от 6 до 18 лет. Дети до 6 лет размещаются бесплатно.";
+  width: 256px;
+  height: 143px;
+  box-sizing: border-box;
+  padding: 16px 20px;
+  position: absolute;
+  top: 40px;
+  left: -56px;
+  background-color: #333;
+  box-shadow: 0 15px 30px 0 rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 400;
+}
+*/
+
+.children-guests-title:hover .children-guests-title::after {
+  visibility: visible;
+}
+
+.children-number-wrapper {
+  grid-column: 4 / 5;
+  display: flex;
+}
+
+.guests-number {
+  width: 31px;
+  height: 48px;
+  padding: 14px 10px;
+  box-sizing: border-box;
+  background-color: #f2f2f2;
+  border: none;
+  font-size: 18px;
+  line-height: 20px;
+  font-weight: 700;
+}
+
+.guests-number::-webkit-inner-spin-button,
+.guests-number::-webkit-outer-spin-button {
+  appearance: none;
+}
+
+.minus {
+  width: 40px;
+  height: 48px;
+  background-color: #f2f2f2;
+  background-image: url("../images/icons/minus.svg");
+  background-position: center center;
+  background-repeat: no-repeat;
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+  border: none;
+  cursor: pointer;
+}
+
+.plus {
+  width: 40px;
+  height: 48px;
+  background-color: #f2f2f2;
+  background-image: url("../images/icons/plus.svg");
+  background-position: center center;
+  background-repeat: no-repeat;
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+  border: none;
+  cursor: pointer;
+}
+
+.tooltip {
+  position: absolute;
+  margin-left: 10px;
+  width: 26px;
+  height: 26px;
+}
+
+.tooltip-toggle {
+  border: none;
+  background-color: transparent;
+  padding: 0;
+  margin: 0;
+  display: block;
+}
+
+.tooltip-icon {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.tooltip-toggle:hover .tooltip-icon {
+  opacity: 60%;
+}
+
+.tooltip-text {
+  display: none;
+  position: absolute;
+  top: 41px;
+  left: -114px;
+  width: 256px;
+  padding: 16px 20px;
+  box-sizing: border-box;
+  color: #fff;
+  background-color: #333;
+  box-shadow: 0 15px 30px 0 rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+.tooltip-text:before {
+  content: "";
+  background-image: url("../images/icons/tooltip-arrow.svg");
+  background-repeat: no-repeat;
+  width: 19px;
+  height: 9px;
+  position:absolute;
+}
+
+.tooltip-toggle:hover + .tooltip-text,
+.tooltip-toggle:focus + .tooltip-text {
+  display: block;
+}
+
+.modal-search-button {
+  grid-column: 1 / 5;
+  padding-top: 18px;
+  padding-bottom: 18px;
+  margin-top: 48px;
+  font-size: 20px;
+  line-height: 24px;
+  background-color: #83b3d3;
 }
 
 .color-second {
