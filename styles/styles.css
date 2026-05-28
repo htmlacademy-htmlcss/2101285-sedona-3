@@ -1369,8 +1369,6 @@ img {
 }
 
 .modal-container {
-  visibility: hidden;
-
   position: fixed;
   top: 0;
   left: 0;
@@ -1382,9 +1380,11 @@ img {
   background-color: rgba(242, 242, 242, 0.8);
 }
 
-.modal {
-  visibility: hidden;
+.modal-container-hidden {
+  display: none;
+}
 
+.modal {
   position: relative;
 
   width: 717px;
