@@ -1146,7 +1146,7 @@ img {
 .housing-card {
   display: grid;
   grid-template-columns: repeat(2, 140px);
-  grid-template-rows: 256px repeat(3, min-content);
+  grid-template-rows: auto repeat(3, min-content);
   row-gap: 16px;
   justify-content: space-between;
   min-height: 438px;
